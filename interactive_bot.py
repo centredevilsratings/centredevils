@@ -296,7 +296,7 @@ async def _generate_reply(
     try:
         msg = await asyncio.to_thread(
             claude.messages.create,
-            model="claude-sonnet-4-6",
+            model=sonnet_budget.model(),
             max_tokens=2000,
             thinking={"type": "disabled"},
             output_config={"effort": "low"},

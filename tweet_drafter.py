@@ -587,14 +587,29 @@ def _build_draft(parsed: dict, handle: str) -> Optional[str]:
 
 
 def _parse_json(raw: str) -> Optional[dict]:
-    raw = raw.strip()
+    """Parse the model's JSON reply, tolerating fences or prose around it.
+
+    The verifier fails open on a parse failure, so a model that prefaces
+    its JSON with a sentence must not silently disable the fact-check gate.
+    """
+    raw = (raw or "").strip()
     raw = re.sub(r"^```(?:json)?\s*", "", raw)
     raw = re.sub(r"\s*```$", "", raw)
     try:
         return json.loads(raw)
-    except Exception as e:
-        log.debug(f"Drafter JSON parse failed: {e} | raw={raw[:200]}")
-        return None
+    except Exception:
+        pass
+    start = raw.find("{")
+    while start != -1:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(raw[start:])
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            pass
+        start = raw.find("{", start + 1)
+    log.debug(f"Drafter JSON parse failed | raw={raw[:200]}")
+    return None
 
 
 # Map article source names to plausible X handles for attribution.
@@ -656,7 +671,7 @@ def draft_tweet(claude: anthropic.Anthropic, source_text: str,
     )
     try:
         msg = claude.messages.create(
-            model="claude-sonnet-4-6",
+            model=sonnet_budget.model(),
             max_tokens=500,
             # Content-generation task with strict JSON output — disable
             # thinking and use low effort (per Sonnet 4.6 migration guidance,
@@ -676,7 +691,7 @@ def draft_tweet(claude: anthropic.Anthropic, source_text: str,
             ],
             messages=[{"role": "user", "content": user_msg}],
         )
-        raw = msg.content[0].text
+        raw = next((b.text for b in msg.content if b.type == "text"), "")
         # Charge the budget regardless of whether the call ends up producing
         # a draft (skip=true still costs tokens).
         try:
@@ -858,14 +873,14 @@ def verify_draft(claude: "anthropic.Anthropic", source_text: str,
     )
     try:
         msg = claude.messages.create(
-            model="claude-sonnet-4-6",
+            model=sonnet_budget.model(),
             max_tokens=400,
             thinking={"type": "disabled"},
             output_config={"effort": "low"},
             system=_VERIFIER_SYSTEM,
             messages=[{"role": "user", "content": user_msg}],
         )
-        raw = msg.content[0].text
+        raw = next((b.text for b in msg.content if b.type == "text"), "")
         try:
             sonnet_budget.record_usage(msg.usage)
         except Exception:

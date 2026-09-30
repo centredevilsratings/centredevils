@@ -756,7 +756,7 @@ Body: {body[:1200]}
 Analyse and return JSON."""
     try:
         msg = claude_client.messages.create(
-            model="claude-sonnet-4-6",
+            model=sonnet_budget.model(),
             max_tokens=600,
             # Analysis is short structured output — disable thinking and use
             # low effort to match the drafter's tuning (Sonnet 4.6 defaults
@@ -766,16 +766,13 @@ Analyse and return JSON."""
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": prompt}],
         )
-        raw = msg.content[0].text.strip()
-        # Strip markdown fences if present
-        raw = re.sub(r"^```json?\s*", "", raw)
-        raw = re.sub(r"\s*```$", "", raw)
+        raw = next((b.text for b in msg.content if b.type == "text"), "")
         # Charge the budget regardless of whether the JSON parses.
         try:
             sonnet_budget.record_usage(msg.usage)
         except Exception as bg_e:
             log.warning(f"Sonnet budget record failed: {bg_e}")
-        return json.loads(raw)
+        return tweet_drafter._parse_json(raw)
     except Exception as e:
         log.warning(f"Claude processing failed: {e}")
         return None
@@ -1043,6 +1040,8 @@ async def main():
 
     conn = init_db()
     log.info(f"Database initialised: {DB_PATH}")
+
+    sonnet_budget.resolve_model(claude_client)
 
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; FootballOpsBot/1.0)",

@@ -44,10 +44,38 @@ INTERACTIVE_DAILY_CAP_USD = float(
 )
 DB_PATH = os.environ.get("DB_PATH", "/data/football_ops_v2.db")
 
-_PRICE_INPUT = 3.00 / 1_000_000
-_PRICE_OUTPUT = 15.00 / 1_000_000
-_PRICE_CACHE_WRITE = 3.75 / 1_000_000
-_PRICE_CACHE_READ = 0.30 / 1_000_000
+# The one Claude model every call site uses. Override with CLAUDE_MODEL on
+# Render. resolve_model() probes it at startup and drops to FALLBACK_MODEL
+# if the API rejects the ID, so a bad value degrades instead of breaking.
+CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5")
+FALLBACK_MODEL = "claude-sonnet-4-6"
+_active_model = CLAUDE_MODEL
+
+
+def model() -> str:
+    return _active_model
+
+
+def resolve_model(client) -> str:
+    global _active_model
+    try:
+        client.models.retrieve(CLAUDE_MODEL)
+        _active_model = CLAUDE_MODEL
+        log.info(f"Claude model: {CLAUDE_MODEL}")
+    except Exception as e:
+        _active_model = FALLBACK_MODEL
+        log.error(f"Claude model {CLAUDE_MODEL!r} unavailable ({e}); "
+                  f"falling back to {FALLBACK_MODEL}")
+    return _active_model
+
+
+# USD per 1M tokens. Defaults are Sonnet 4.6 list prices — if CLAUDE_MODEL
+# is priced differently, set these on Render or the daily cap under- or
+# over-counts real spend. Cache write = 1.25x input, read = 0.1x input.
+_PRICE_INPUT = float(os.environ.get("CLAUDE_PRICE_INPUT_PER_M", "3.00")) / 1_000_000
+_PRICE_OUTPUT = float(os.environ.get("CLAUDE_PRICE_OUTPUT_PER_M", "15.00")) / 1_000_000
+_PRICE_CACHE_WRITE = _PRICE_INPUT * 1.25
+_PRICE_CACHE_READ = _PRICE_INPUT * 0.10
 
 _LOCK = threading.Lock()
 
