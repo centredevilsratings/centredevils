@@ -740,42 +740,46 @@ Do NOT wrap in markdown. Output raw JSON only."""
 
 
 def process_with_claude(title: str, body: str, source_lang: str) -> Optional[dict]:
-    # Hard daily-spend gate — shared with the drafter so the $10 cap counts
-    # tokens from BOTH this analysis pass AND every Sonnet draft together.
-    ok, spent = sonnet_budget.under_budget()
-    if not ok:
-        log.warning(
-            f"Sonnet daily cap hit (${spent:.2f} of "
-            f"${sonnet_budget.DAILY_CAP_USD:.2f}); skipping article analysis"
-        )
-        return None
     prompt = f"""Title: {title}
 Source language: {source_lang}
 Body: {body[:1200]}
 
 Analyse and return JSON."""
+    # Hard daily-spend gate, shared with the drafter and verifier: reserve
+    # this call's worst-case cost; refuse if it could push past the cap.
+    est = sonnet_budget.estimate_usd(SYSTEM_PROMPT, prompt, max_tokens=600)
+    if not sonnet_budget.reserve(est):
+        log.warning(
+            f"Daily cap reached (${sonnet_budget.daily_spend_usd():.2f} of "
+            f"${sonnet_budget.DAILY_CAP_USD:.2f}); skipping article analysis"
+        )
+        return None
+    usage = None
     try:
         msg = claude_client.messages.create(
             model=sonnet_budget.model(),
             max_tokens=600,
-            # Analysis is short structured output — disable thinking and use
-            # low effort to match the drafter's tuning (Sonnet 4.6 defaults
-            # to "high" effort which is overkill here).
-            thinking={"type": "disabled"},
+            # Short structured output: minimal thinking, low effort.
+            thinking=sonnet_budget.thinking_config(),
             output_config={"effort": "low"},
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": prompt}],
         )
+        usage = msg.usage
+        if msg.stop_reason == "refusal":
+            log.warning("Claude refused article analysis; skipping")
+            return None
         raw = next((b.text for b in msg.content if b.type == "text"), "")
-        # Charge the budget regardless of whether the JSON parses.
-        try:
-            sonnet_budget.record_usage(msg.usage)
-        except Exception as bg_e:
-            log.warning(f"Sonnet budget record failed: {bg_e}")
         return tweet_drafter._parse_json(raw)
     except Exception as e:
         log.warning(f"Claude processing failed: {e}")
         return None
+    finally:
+        # Charge the budget regardless of whether the JSON parses.
+        try:
+            sonnet_budget.settle(est, usage)
+        except Exception as bg_e:
+            log.warning(f"Budget record failed: {bg_e}")
 
 
 # ─── Discord Posting ──────────────────────────────────────────────────────────

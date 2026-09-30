@@ -655,29 +655,27 @@ def draft_tweet(claude: anthropic.Anthropic, source_text: str,
     # CentreGoals is men's-football only. Short-circuit before the LLM call.
     if is_womens_football(source_text):
         return None
-    # Daily Sonnet budget cap. When today's spend is at/above the cap, we
-    # skip every drafter call until UTC midnight rolls the counter over.
-    ok, spent = sonnet_budget.under_budget()
-    if not ok:
-        log.warning(
-            f"Sonnet daily cap hit (${spent:.2f} of "
-            f"${sonnet_budget.DAILY_CAP_USD:.2f}); skipping draft"
-        )
-        return None
     user_msg = (
         f"Source tweet by @{handle}"
         + (f" ({author_name})" if author_name else "")
         + f":\n\n{source_text}\n\nDraft the CentreGoals post as JSON."
     )
+    # Daily budget cap: reserve this call's worst-case cost up front. If it
+    # would push today's spend past the cap, skip until UTC midnight.
+    est = sonnet_budget.estimate_usd(DRAFTER_SYSTEM, user_msg, max_tokens=500)
+    if not sonnet_budget.reserve(est):
+        log.warning(
+            f"Daily cap reached (${sonnet_budget.daily_spend_usd():.2f} of "
+            f"${sonnet_budget.DAILY_CAP_USD:.2f}); skipping draft"
+        )
+        return None
+    usage = None
     try:
         msg = claude.messages.create(
             model=sonnet_budget.model(),
             max_tokens=500,
-            # Content-generation task with strict JSON output — disable
-            # thinking and use low effort (per Sonnet 4.6 migration guidance,
-            # 4.6 defaults to "high" effort which is overkill here and triples
-            # latency/cost for no quality lift on this kind of work).
-            thinking={"type": "disabled"},
+            # Strict-JSON content task: minimal thinking, low effort.
+            thinking=sonnet_budget.thinking_config(),
             output_config={"effort": "low"},
             # DRAFTER_SYSTEM is ~10K tokens of rules + few-shot examples and
             # is identical across every draft. Cache it so each draft pays
@@ -691,16 +689,21 @@ def draft_tweet(claude: anthropic.Anthropic, source_text: str,
             ],
             messages=[{"role": "user", "content": user_msg}],
         )
+        usage = msg.usage
+        if msg.stop_reason == "refusal":
+            log.warning("Claude drafter refused; skipping")
+            return None
         raw = next((b.text for b in msg.content if b.type == "text"), "")
-        # Charge the budget regardless of whether the call ends up producing
-        # a draft (skip=true still costs tokens).
-        try:
-            sonnet_budget.record_usage(msg.usage)
-        except Exception as bg_e:
-            log.warning(f"Sonnet budget record failed: {bg_e}")
     except Exception as e:
         log.warning(f"Claude drafter call failed: {e}")
         return None
+    finally:
+        # Charge the budget regardless of whether the call ends up producing
+        # a draft (skip=true still costs tokens).
+        try:
+            sonnet_budget.settle(est, usage)
+        except Exception as bg_e:
+            log.warning(f"Budget record failed: {bg_e}")
 
     parsed = _parse_json(raw)
     if not parsed or parsed.get("skip"):
@@ -861,7 +864,8 @@ def verify_draft(claude: "anthropic.Anthropic", source_text: str,
     Fails OPEN (returns ok=True) only on verifier INFRASTRUCTURE errors
     (API/parse failure) — those are rare and transient, and hard-blocking on
     them would silence the channel. An explicit ok=false verdict always
-    blocks. Charges the shared daily budget.
+    blocks. Fails CLOSED when the daily budget can't cover the check: an
+    unverified draft is never posted. Charges the shared daily budget.
     """
     if not source_text or not draft:
         return True, []
@@ -871,23 +875,31 @@ def verify_draft(claude: "anthropic.Anthropic", source_text: str,
         f"{'This draft presents a verbatim QUOTE — verify the quoted wording appears literally in the source. ' if is_quote else ''}"
         f"Return the JSON verdict."
     )
+    est = sonnet_budget.estimate_usd(_VERIFIER_SYSTEM, user_msg, max_tokens=400)
+    if not sonnet_budget.reserve(est):
+        return False, ["daily budget exhausted — draft not verified"]
+    usage = None
     try:
         msg = claude.messages.create(
             model=sonnet_budget.model(),
             max_tokens=400,
-            thinking={"type": "disabled"},
+            thinking=sonnet_budget.thinking_config(),
             output_config={"effort": "low"},
             system=_VERIFIER_SYSTEM,
             messages=[{"role": "user", "content": user_msg}],
         )
+        usage = msg.usage
+        if msg.stop_reason == "refusal":
+            return False, ["verifier refused to assess the draft"]
         raw = next((b.text for b in msg.content if b.type == "text"), "")
-        try:
-            sonnet_budget.record_usage(msg.usage)
-        except Exception:
-            pass
     except Exception as e:
         log.warning(f"Verifier call failed (allowing draft): {e}")
         return True, []
+    finally:
+        try:
+            sonnet_budget.settle(est, usage)
+        except Exception:
+            pass
 
     parsed = _parse_json(raw)
     if not isinstance(parsed, dict) or "ok" not in parsed:

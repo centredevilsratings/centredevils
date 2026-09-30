@@ -2,7 +2,7 @@
 Interactive #bot-chat assistant.
 
 Listens in a single Discord channel (BOT_CHAT_CHANNEL_ID env var). When the
-operator sends a message there, the bot calls Sonnet 4.6 with the
+operator sends a message there, the bot calls Claude with the
 web_search_20260209 server-side tool enabled and replies in-thread. Three
 modes the model auto-selects based on the prompt:
 
@@ -277,6 +277,9 @@ def _extract_assistant_text(response) -> str:
     return text
 
 
+_MAX_SEARCHES = 3
+
+
 async def _generate_reply(
     claude: anthropic.Anthropic, conv_key: str, user_message: str,
 ) -> str:
@@ -293,26 +296,40 @@ async def _generate_reply(
         "training data predates this — search the web for anything that may "
         "have changed since your knowledge cutoff."
     )
+    # Reserve a worst-case cost against both the main and interactive caps.
+    # Searches are capped at _MAX_SEARCHES so the estimate stays bounded.
+    est = sonnet_budget.estimate_usd(
+        system, str(messages), max_tokens=2000, searches=_MAX_SEARCHES)
+    if not sonnet_budget.reserve(est, interactive=True):
+        return ("Rate-limited for the rest of today — this reply could push "
+                f"spend past the ${sonnet_budget.DAILY_CAP_USD:.2f} daily cap "
+                f"(or the ${sonnet_budget.INTERACTIVE_DAILY_CAP_USD:.2f} chat "
+                "cap). Resets at UTC midnight.")
+    usage = None
     try:
         msg = await asyncio.to_thread(
             claude.messages.create,
             model=sonnet_budget.model(),
             max_tokens=2000,
-            thinking={"type": "disabled"},
+            thinking=sonnet_budget.thinking_config(),
             output_config={"effort": "low"},
             system=system,
-            tools=[{"type": "web_search_20260209", "name": "web_search"}],
+            tools=[{"type": "web_search_20260209", "name": "web_search",
+                    "max_uses": _MAX_SEARCHES}],
             messages=messages,
         )
+        usage = msg.usage
     except Exception as e:
         log.warning(f"Interactive Claude call failed: {e}")
         return f"Sorry, I hit an error talking to Claude: `{e!s}`"
+    finally:
+        try:
+            sonnet_budget.settle(est, usage, interactive=True)
+        except Exception as bg_e:
+            log.warning(f"Interactive budget record failed: {bg_e}")
 
-    try:
-        sonnet_budget.record_usage(msg.usage, interactive=True)
-    except Exception as bg_e:
-        log.warning(f"Interactive budget record failed: {bg_e}")
-
+    if msg.stop_reason == "refusal":
+        return "I can't help with that one."
     reply = _extract_assistant_text(msg)
     if not reply:
         reply = "I couldn't generate a reply for that — try rephrasing?"
