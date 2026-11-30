@@ -53,6 +53,16 @@ WEBHOOKS = {
 
 X_BEARER_TOKEN = os.environ.get("X_BEARER_TOKEN", "")
 
+# Only the news-tweets channel (TWEET_DRAFTS_WEBHOOK) runs by default. The
+# league/club embed channels and the #bot-chat assistant are paused unless
+# these are set to 1/true/yes on Render.
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
+
+
+LEAGUE_CHANNELS_ENABLED = _env_flag("LEAGUE_CHANNELS_ENABLED")
+INTERACTIVE_BOT_ENABLED = _env_flag("INTERACTIVE_BOT_ENABLED")
+
 # Per-club webhook routes. Set the env var on Render (e.g. MAN_UTD_WEBHOOK)
 # to enable a club-specific channel — articles matching that club go there
 # instead of the league channel. Falls back to the league channel if the
@@ -950,6 +960,11 @@ async def process_article(
     )
     conn.commit()
 
+    # League/club channels are paused; articles still feed news-tweets
+    # drafts above. Set LEAGUE_CHANNELS_ENABLED=1 to resume.
+    if not LEAGUE_CHANNELS_ENABLED:
+        return
+
     # Skip low-value or already-posted clusters
     if urgency < 2 and uniqueness < 2:
         log.info(f"SKIP low-value (u={urgency} q={uniqueness}) {league}: {title_en[:80]}")
@@ -1063,9 +1078,12 @@ async def main():
     async with httpx.AsyncClient(headers=headers, follow_redirects=True) as client:
         tasks = [asyncio.create_task(poll_loop(client, conn))]
 
-        # Interactive #bot-chat assistant — runs alongside RSS polling and
-        # the X stream; exits silently if its env vars aren't set.
-        tasks.append(asyncio.create_task(interactive_bot.run(claude_client)))
+        # Interactive #bot-chat assistant — paused by default; set
+        # INTERACTIVE_BOT_ENABLED=1 to resume.
+        if INTERACTIVE_BOT_ENABLED:
+            tasks.append(asyncio.create_task(interactive_bot.run(claude_client)))
+        else:
+            log.info("Interactive bot paused (INTERACTIVE_BOT_ENABLED not set)")
 
         if X_BEARER_TOKEN and drafts_webhook:
             tweet_queue: asyncio.Queue = asyncio.Queue(maxsize=500)
