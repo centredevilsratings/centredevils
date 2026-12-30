@@ -103,7 +103,7 @@ export default function App() {
         <Countdown />
       </nav>
       <footer className="foot">
-        Fees as reported at the time of each deal. Data: Wikipedia, CC BY-SA 4.0. Free to play: no stakes, no entry fee, no prizes.
+        Data: fees as reported by Sky Sports at the time of each deal. Free to play: no stakes, no entry fee, no prizes.
       </footer>
     </>
   )
