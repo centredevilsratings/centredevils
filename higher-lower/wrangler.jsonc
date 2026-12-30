@@ -1,0 +1,6 @@
+{
+  // Static site on Cloudflare Workers. `npm run deploy` builds and uploads ./dist.
+  "name": "higher-lower",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

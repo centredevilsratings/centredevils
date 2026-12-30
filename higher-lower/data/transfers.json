@@ -1,0 +1,2562 @@
+[
+ {
+  "id": "sample-0",
+  "player": "Mateo Lindqvist",
+  "from": "Liverpool",
+  "to": "Alba Norte",
+  "feeM": 66.9,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-1",
+  "player": "Dario Moretti",
+  "from": "Sankt Varel",
+  "to": "Real Costa",
+  "feeM": 16.2,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "winter",
+  "clubs": [
+   "Sankt Varel",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-2",
+  "player": "Ilias Aydın",
+  "from": "Real Costa",
+  "to": "Kessel Rovers",
+  "feeM": 9.3,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-3",
+  "player": "Jonas Venn",
+  "from": "Real Costa",
+  "to": "Sankt Varel",
+  "feeM": 13.2,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-4",
+  "player": "Rafa Achebe",
+  "from": "Alba Norte",
+  "to": "Sankt Varel",
+  "feeM": 14.1,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "winter",
+  "clubs": [
+   "Alba Norte",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-5",
+  "player": "Tomas Castell",
+  "from": "Port Albion",
+  "to": "Sankt Varel",
+  "feeM": 83.2,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-6",
+  "player": "Emil Okafor",
+  "from": "Kingsmere",
+  "to": "Harbour City",
+  "feeM": 35.8,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-7",
+  "player": "Luca Lambert",
+  "from": "Kingsmere",
+  "to": "Sankt Varel",
+  "feeM": 20.3,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-8",
+  "player": "Noah Mbeki",
+  "from": "Manchester United",
+  "to": "Alba Norte",
+  "feeM": 63.5,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-9",
+  "player": "Kofi Brandt",
+  "from": "Liverpool",
+  "to": "Kingsmere",
+  "feeM": 23,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-10",
+  "player": "Andre Sørensen",
+  "from": "Liverpool",
+  "to": "Manchester United",
+  "feeM": 22.7,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-11",
+  "player": "Viktor Renard",
+  "from": "Alba Norte",
+  "to": "Harbour City",
+  "feeM": 64.5,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-12",
+  "player": "Sami Serrano",
+  "from": "Alba Norte",
+  "to": "Manchester United",
+  "feeM": 35.3,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "winter",
+  "clubs": [
+   "Alba Norte",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-13",
+  "player": "Hugo Petrović",
+  "from": "Harbour City",
+  "to": "Manchester City",
+  "feeM": 8,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-14",
+  "player": "Bruno Ivanov",
+  "from": "Manchester United",
+  "to": "Kingsmere",
+  "feeM": 22.2,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-15",
+  "player": "Nico Novak",
+  "from": "Alba Norte",
+  "to": "Liverpool",
+  "feeM": 13.7,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-16",
+  "player": "Idris Duarte",
+  "from": "Harbour City",
+  "to": "Sankt Varel",
+  "feeM": 15,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-17",
+  "player": "Felix Whitlock",
+  "from": "Kingsmere",
+  "to": "Kessel Rovers",
+  "feeM": 13,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-18",
+  "player": "Marko Haaland-Ruiz",
+  "from": "Liverpool",
+  "to": "Sankt Varel",
+  "feeM": 85.3,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "winter",
+  "clubs": [
+   "Liverpool",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-19",
+  "player": "Yann Keane",
+  "from": "Manchester United",
+  "to": "Kingsmere",
+  "feeM": 51.8,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-20",
+  "player": "Mateo Venn III",
+  "from": "Liverpool",
+  "to": "Real Costa",
+  "feeM": 33,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-21",
+  "player": "Dario Achebe I",
+  "from": "Kingsmere",
+  "to": "Port Albion",
+  "feeM": 94.4,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-22",
+  "player": "Ilias Castell II",
+  "from": "Kingsmere",
+  "to": "Kessel Rovers",
+  "feeM": 17.9,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-23",
+  "player": "Jonas Okafor III",
+  "from": "Liverpool",
+  "to": "Alba Norte",
+  "feeM": 20.3,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-24",
+  "player": "Rafa Lambert I",
+  "from": "Real Costa",
+  "to": "Alba Norte",
+  "feeM": 16.9,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-25",
+  "player": "Tomas Mbeki II",
+  "from": "Kingsmere",
+  "to": "Manchester City",
+  "feeM": 18.3,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-26",
+  "player": "Emil Brandt III",
+  "from": "Manchester City",
+  "to": "Manchester United",
+  "feeM": 65,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-27",
+  "player": "Luca Sørensen I",
+  "from": "Kessel Rovers",
+  "to": "Liverpool",
+  "feeM": 19.6,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-28",
+  "player": "Noah Renard II",
+  "from": "Liverpool",
+  "to": "Kessel Rovers",
+  "feeM": 54.9,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-29",
+  "player": "Kofi Serrano III",
+  "from": "Port Albion",
+  "to": "Harbour City",
+  "feeM": 40.1,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-30",
+  "player": "Andre Petrović I",
+  "from": "Kessel Rovers",
+  "to": "Port Albion",
+  "feeM": 56.7,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-31",
+  "player": "Viktor Ivanov II",
+  "from": "Sankt Varel",
+  "to": "Manchester United",
+  "feeM": 12.4,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-32",
+  "player": "Sami Novak III",
+  "from": "Liverpool",
+  "to": "Kingsmere",
+  "feeM": 16.9,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Liverpool",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-33",
+  "player": "Hugo Duarte I",
+  "from": "Real Costa",
+  "to": "Harbour City",
+  "feeM": 10.6,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-34",
+  "player": "Bruno Whitlock II",
+  "from": "Manchester City",
+  "to": "Kessel Rovers",
+  "feeM": 8,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-35",
+  "player": "Nico Haaland-Ruiz III",
+  "from": "Kessel Rovers",
+  "to": "Real Costa",
+  "feeM": 13.3,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-36",
+  "player": "Idris Keane I",
+  "from": "Manchester United",
+  "to": "Liverpool",
+  "feeM": 84.6,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "winter",
+  "clubs": [
+   "Manchester United",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-37",
+  "player": "Felix Lindqvist II",
+  "from": "Alba Norte",
+  "to": "Port Albion",
+  "feeM": 49.1,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-38",
+  "player": "Marko Moretti III",
+  "from": "Port Albion",
+  "to": "Kessel Rovers",
+  "feeM": 12,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-39",
+  "player": "Yann Aydın I",
+  "from": "Manchester City",
+  "to": "Liverpool",
+  "feeM": 58.9,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-40",
+  "player": "Mateo Okafor VV",
+  "from": "Harbour City",
+  "to": "Manchester City",
+  "feeM": 37.8,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-41",
+  "player": "Dario Lambert VVV",
+  "from": "Manchester City",
+  "to": "Sankt Varel",
+  "feeM": 41,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-42",
+  "player": "Ilias Mbeki V",
+  "from": "Real Costa",
+  "to": "Sankt Varel",
+  "feeM": 10.3,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "winter",
+  "clubs": [
+   "Real Costa",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-43",
+  "player": "Jonas Brandt VV",
+  "from": "Manchester City",
+  "to": "Kessel Rovers",
+  "feeM": 9.3,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-44",
+  "player": "Rafa Sørensen VVV",
+  "from": "Kessel Rovers",
+  "to": "Manchester United",
+  "feeM": 14,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-45",
+  "player": "Tomas Renard V",
+  "from": "Alba Norte",
+  "to": "Manchester United",
+  "feeM": 75,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-46",
+  "player": "Emil Serrano VV",
+  "from": "Sankt Varel",
+  "to": "Liverpool",
+  "feeM": 15.2,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-47",
+  "player": "Luca Petrović VVV",
+  "from": "Kessel Rovers",
+  "to": "Alba Norte",
+  "feeM": 8.2,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-48",
+  "player": "Noah Ivanov V",
+  "from": "Liverpool",
+  "to": "Real Costa",
+  "feeM": 41.9,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-49",
+  "player": "Kofi Novak VV",
+  "from": "Real Costa",
+  "to": "Liverpool",
+  "feeM": 15.2,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-50",
+  "player": "Andre Duarte VVV",
+  "from": "Real Costa",
+  "to": "Manchester City",
+  "feeM": 8.4,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-51",
+  "player": "Viktor Whitlock V",
+  "from": "Port Albion",
+  "to": "Manchester United",
+  "feeM": 9,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-52",
+  "player": "Sami Haaland-Ruiz VV",
+  "from": "Manchester United",
+  "to": "Manchester City",
+  "feeM": 15.4,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-53",
+  "player": "Hugo Keane VVV",
+  "from": "Real Costa",
+  "to": "Kessel Rovers",
+  "feeM": 22.4,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-54",
+  "player": "Bruno Lindqvist V",
+  "from": "Harbour City",
+  "to": "Alba Norte",
+  "feeM": 16.2,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-55",
+  "player": "Nico Moretti VV",
+  "from": "Real Costa",
+  "to": "Alba Norte",
+  "feeM": 81.9,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-56",
+  "player": "Idris Aydın VVV",
+  "from": "Manchester City",
+  "to": "Liverpool",
+  "feeM": 66.9,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-57",
+  "player": "Felix Venn V",
+  "from": "Liverpool",
+  "to": "Harbour City",
+  "feeM": 38.8,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-58",
+  "player": "Marko Achebe VV",
+  "from": "Manchester City",
+  "to": "Harbour City",
+  "feeM": 27.8,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-59",
+  "player": "Yann Castell VVV",
+  "from": "Harbour City",
+  "to": "Real Costa",
+  "feeM": 18,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Harbour City",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-60",
+  "player": "Mateo Brandt V",
+  "from": "Kessel Rovers",
+  "to": "Kingsmere",
+  "feeM": 69.3,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-61",
+  "player": "Dario Sørensen VV",
+  "from": "Manchester City",
+  "to": "Liverpool",
+  "feeM": 16.6,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Manchester City",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-62",
+  "player": "Ilias Renard VVV",
+  "from": "Manchester City",
+  "to": "Alba Norte",
+  "feeM": 9.7,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-63",
+  "player": "Jonas Serrano V",
+  "from": "Sankt Varel",
+  "to": "Real Costa",
+  "feeM": 28.5,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-64",
+  "player": "Rafa Petrović VV",
+  "from": "Kingsmere",
+  "to": "Liverpool",
+  "feeM": 8.9,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-65",
+  "player": "Tomas Ivanov VVV",
+  "from": "Real Costa",
+  "to": "Manchester City",
+  "feeM": 12.5,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-66",
+  "player": "Emil Novak V",
+  "from": "Harbour City",
+  "to": "Manchester City",
+  "feeM": 12.3,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-67",
+  "player": "Luca Duarte VV",
+  "from": "Liverpool",
+  "to": "Harbour City",
+  "feeM": 10.6,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Liverpool",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-68",
+  "player": "Noah Whitlock VVV",
+  "from": "Kessel Rovers",
+  "to": "Liverpool",
+  "feeM": 13.5,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-69",
+  "player": "Kofi Haaland-Ruiz V",
+  "from": "Harbour City",
+  "to": "Kingsmere",
+  "feeM": 20.1,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Harbour City",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-70",
+  "player": "Andre Keane VV",
+  "from": "Manchester United",
+  "to": "Sankt Varel",
+  "feeM": 12.1,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-71",
+  "player": "Viktor Lindqvist VVV",
+  "from": "Manchester United",
+  "to": "Port Albion",
+  "feeM": 63.6,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-72",
+  "player": "Sami Moretti V",
+  "from": "Kingsmere",
+  "to": "Port Albion",
+  "feeM": 13.9,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-73",
+  "player": "Hugo Aydın VV",
+  "from": "Alba Norte",
+  "to": "Harbour City",
+  "feeM": 27.9,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-74",
+  "player": "Bruno Venn VVV",
+  "from": "Manchester City",
+  "to": "Sankt Varel",
+  "feeM": 66.3,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-75",
+  "player": "Nico Achebe V",
+  "from": "Harbour City",
+  "to": "Real Costa",
+  "feeM": 22.1,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Harbour City",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-76",
+  "player": "Idris Castell VV",
+  "from": "Port Albion",
+  "to": "Real Costa",
+  "feeM": 50.2,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-77",
+  "player": "Felix Okafor VVV",
+  "from": "Sankt Varel",
+  "to": "Liverpool",
+  "feeM": 8,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-78",
+  "player": "Marko Lambert V",
+  "from": "Kingsmere",
+  "to": "Manchester City",
+  "feeM": 39.4,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-79",
+  "player": "Yann Mbeki VV",
+  "from": "Kessel Rovers",
+  "to": "Alba Norte",
+  "feeM": 9,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Kessel Rovers",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-80",
+  "player": "Mateo Serrano XXX",
+  "from": "Harbour City",
+  "to": "Liverpool",
+  "feeM": 19.4,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-81",
+  "player": "Dario Petrović X",
+  "from": "Port Albion",
+  "to": "Kingsmere",
+  "feeM": 55,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-82",
+  "player": "Ilias Ivanov XX",
+  "from": "Port Albion",
+  "to": "Kessel Rovers",
+  "feeM": 8.1,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-83",
+  "player": "Jonas Novak XXX",
+  "from": "Real Costa",
+  "to": "Alba Norte",
+  "feeM": 98,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-84",
+  "player": "Rafa Duarte X",
+  "from": "Harbour City",
+  "to": "Kingsmere",
+  "feeM": 80.7,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-85",
+  "player": "Tomas Whitlock XX",
+  "from": "Liverpool",
+  "to": "Kingsmere",
+  "feeM": 19.2,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "winter",
+  "clubs": [
+   "Liverpool",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-86",
+  "player": "Emil Haaland-Ruiz XXX",
+  "from": "Manchester United",
+  "to": "Port Albion",
+  "feeM": 11,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-87",
+  "player": "Luca Keane X",
+  "from": "Manchester United",
+  "to": "Kessel Rovers",
+  "feeM": 38.3,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-88",
+  "player": "Noah Lindqvist XX",
+  "from": "Harbour City",
+  "to": "Alba Norte",
+  "feeM": 93.1,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Harbour City",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-89",
+  "player": "Kofi Moretti XXX",
+  "from": "Alba Norte",
+  "to": "Kessel Rovers",
+  "feeM": 54.2,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-90",
+  "player": "Andre Aydın X",
+  "from": "Liverpool",
+  "to": "Kessel Rovers",
+  "feeM": 37.7,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Liverpool",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-91",
+  "player": "Viktor Venn XX",
+  "from": "Port Albion",
+  "to": "Manchester United",
+  "feeM": 14.4,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-92",
+  "player": "Sami Achebe XXX",
+  "from": "Harbour City",
+  "to": "Kingsmere",
+  "feeM": 37.8,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-93",
+  "player": "Hugo Castell X",
+  "from": "Manchester United",
+  "to": "Kingsmere",
+  "feeM": 19.7,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-94",
+  "player": "Bruno Okafor XX",
+  "from": "Liverpool",
+  "to": "Manchester City",
+  "feeM": 8.2,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Liverpool",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-95",
+  "player": "Nico Lambert XXX",
+  "from": "Port Albion",
+  "to": "Manchester City",
+  "feeM": 30.1,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-96",
+  "player": "Idris Mbeki X",
+  "from": "Real Costa",
+  "to": "Sankt Varel",
+  "feeM": 77.8,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-97",
+  "player": "Felix Brandt XX",
+  "from": "Manchester United",
+  "to": "Kessel Rovers",
+  "feeM": 8.6,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-98",
+  "player": "Marko Sørensen XXX",
+  "from": "Manchester City",
+  "to": "Kingsmere",
+  "feeM": 87.9,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Manchester City",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-99",
+  "player": "Yann Renard X",
+  "from": "Kingsmere",
+  "to": "Manchester City",
+  "feeM": 8,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-100",
+  "player": "Mateo Novak XX",
+  "from": "Alba Norte",
+  "to": "Liverpool",
+  "feeM": 12.2,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-101",
+  "player": "Dario Duarte XXX",
+  "from": "Manchester United",
+  "to": "Kingsmere",
+  "feeM": 9.9,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "winter",
+  "clubs": [
+   "Manchester United",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-102",
+  "player": "Ilias Whitlock X",
+  "from": "Kingsmere",
+  "to": "Manchester United",
+  "feeM": 39.2,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-103",
+  "player": "Jonas Haaland-Ruiz XX",
+  "from": "Real Costa",
+  "to": "Port Albion",
+  "feeM": 20.4,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-104",
+  "player": "Rafa Keane XXX",
+  "from": "Manchester City",
+  "to": "Sankt Varel",
+  "feeM": 8.7,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Manchester City",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-105",
+  "player": "Tomas Lindqvist X",
+  "from": "Manchester United",
+  "to": "Manchester City",
+  "feeM": 76.2,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-106",
+  "player": "Emil Moretti XX",
+  "from": "Manchester United",
+  "to": "Manchester City",
+  "feeM": 9.2,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Manchester United",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-107",
+  "player": "Luca Aydın XXX",
+  "from": "Port Albion",
+  "to": "Manchester United",
+  "feeM": 67.6,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-108",
+  "player": "Noah Venn X",
+  "from": "Kessel Rovers",
+  "to": "Port Albion",
+  "feeM": 18.5,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-109",
+  "player": "Kofi Achebe XX",
+  "from": "Kingsmere",
+  "to": "Manchester City",
+  "feeM": 24.1,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-110",
+  "player": "Andre Castell XXX",
+  "from": "Manchester United",
+  "to": "Harbour City",
+  "feeM": 39.3,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-111",
+  "player": "Viktor Okafor X",
+  "from": "Manchester City",
+  "to": "Kingsmere",
+  "feeM": 53.3,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-112",
+  "player": "Sami Lambert XX",
+  "from": "Alba Norte",
+  "to": "Liverpool",
+  "feeM": 61.5,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-113",
+  "player": "Hugo Mbeki XXX",
+  "from": "Manchester City",
+  "to": "Manchester United",
+  "feeM": 42.2,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-114",
+  "player": "Bruno Brandt X",
+  "from": "Kessel Rovers",
+  "to": "Sankt Varel",
+  "feeM": 45.3,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-115",
+  "player": "Nico Sørensen XX",
+  "from": "Manchester United",
+  "to": "Kingsmere",
+  "feeM": 8,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-116",
+  "player": "Idris Renard XXX",
+  "from": "Manchester City",
+  "to": "Real Costa",
+  "feeM": 101.6,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-117",
+  "player": "Felix Serrano X",
+  "from": "Alba Norte",
+  "to": "Real Costa",
+  "feeM": 19.2,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-118",
+  "player": "Marko Petrović XX",
+  "from": "Sankt Varel",
+  "to": "Port Albion",
+  "feeM": 17,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-119",
+  "player": "Yann Ivanov XXX",
+  "from": "Kingsmere",
+  "to": "Real Costa",
+  "feeM": 17.6,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-120",
+  "player": "Mateo Haaland-Ruiz L",
+  "from": "Manchester United",
+  "to": "Harbour City",
+  "feeM": 34.4,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-121",
+  "player": "Dario Keane LL",
+  "from": "Port Albion",
+  "to": "Harbour City",
+  "feeM": 19.3,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-122",
+  "player": "Ilias Lindqvist LLL",
+  "from": "Kingsmere",
+  "to": "Kessel Rovers",
+  "feeM": 9.7,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-123",
+  "player": "Jonas Moretti L",
+  "from": "Kingsmere",
+  "to": "Manchester City",
+  "feeM": 54.5,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-124",
+  "player": "Rafa Aydın LL",
+  "from": "Kessel Rovers",
+  "to": "Kingsmere",
+  "feeM": 12.5,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "winter",
+  "clubs": [
+   "Kessel Rovers",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-125",
+  "player": "Tomas Venn LLL",
+  "from": "Alba Norte",
+  "to": "Kingsmere",
+  "feeM": 85.2,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "winter",
+  "clubs": [
+   "Alba Norte",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-126",
+  "player": "Emil Achebe L",
+  "from": "Manchester United",
+  "to": "Port Albion",
+  "feeM": 20.1,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-127",
+  "player": "Luca Castell LL",
+  "from": "Sankt Varel",
+  "to": "Real Costa",
+  "feeM": 13.1,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-128",
+  "player": "Noah Okafor LLL",
+  "from": "Kessel Rovers",
+  "to": "Sankt Varel",
+  "feeM": 60.7,
+  "currency": "GBP",
+  "year": 2023,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-129",
+  "player": "Kofi Lambert L",
+  "from": "Port Albion",
+  "to": "Sankt Varel",
+  "feeM": 27,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Port Albion",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-130",
+  "player": "Andre Mbeki LL",
+  "from": "Port Albion",
+  "to": "Real Costa",
+  "feeM": 13.4,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-131",
+  "player": "Viktor Brandt LLL",
+  "from": "Harbour City",
+  "to": "Manchester City",
+  "feeM": 46.8,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Harbour City",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-132",
+  "player": "Sami Sørensen L",
+  "from": "Manchester United",
+  "to": "Harbour City",
+  "feeM": 8.1,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "winter",
+  "clubs": [
+   "Manchester United",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-133",
+  "player": "Hugo Renard LL",
+  "from": "Kingsmere",
+  "to": "Kessel Rovers",
+  "feeM": 14.4,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kingsmere",
+   "Kessel Rovers"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-134",
+  "player": "Bruno Serrano LLL",
+  "from": "Alba Norte",
+  "to": "Real Costa",
+  "feeM": 21.8,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-135",
+  "player": "Nico Petrović L",
+  "from": "Sankt Varel",
+  "to": "Liverpool",
+  "feeM": 20.2,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-136",
+  "player": "Idris Ivanov LL",
+  "from": "Kessel Rovers",
+  "to": "Real Costa",
+  "feeM": 19.8,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-137",
+  "player": "Felix Novak LLL",
+  "from": "Port Albion",
+  "to": "Manchester United",
+  "feeM": 65.3,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-138",
+  "player": "Marko Duarte L",
+  "from": "Harbour City",
+  "to": "Port Albion",
+  "feeM": 54.4,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Harbour City",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-139",
+  "player": "Yann Whitlock LL",
+  "from": "Kessel Rovers",
+  "to": "Manchester United",
+  "feeM": 37.2,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-140",
+  "player": "Mateo Moretti LLL",
+  "from": "Port Albion",
+  "to": "Liverpool",
+  "feeM": 107.3,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-141",
+  "player": "Dario Aydın L",
+  "from": "Manchester United",
+  "to": "Alba Norte",
+  "feeM": 27.5,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-142",
+  "player": "Ilias Venn LL",
+  "from": "Alba Norte",
+  "to": "Real Costa",
+  "feeM": 38.9,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-143",
+  "player": "Jonas Achebe LLL",
+  "from": "Port Albion",
+  "to": "Real Costa",
+  "feeM": 32.4,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Real Costa"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-144",
+  "player": "Rafa Castell L",
+  "from": "Port Albion",
+  "to": "Sankt Varel",
+  "feeM": 27.9,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-145",
+  "player": "Tomas Okafor LL",
+  "from": "Real Costa",
+  "to": "Alba Norte",
+  "feeM": 31.6,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "winter",
+  "clubs": [
+   "Real Costa",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-146",
+  "player": "Emil Lambert LLL",
+  "from": "Alba Norte",
+  "to": "Manchester United",
+  "feeM": 75.3,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Alba Norte",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-147",
+  "player": "Luca Mbeki L",
+  "from": "Manchester United",
+  "to": "Kingsmere",
+  "feeM": 21.5,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Kingsmere"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-148",
+  "player": "Noah Brandt LL",
+  "from": "Manchester United",
+  "to": "Liverpool",
+  "feeM": 9.7,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-149",
+  "player": "Kofi Sørensen LLL",
+  "from": "Port Albion",
+  "to": "Manchester United",
+  "feeM": 15,
+  "currency": "GBP",
+  "year": 2025,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-150",
+  "player": "Andre Renard L",
+  "from": "Kessel Rovers",
+  "to": "Manchester City",
+  "feeM": 13.8,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Kessel Rovers",
+   "Manchester City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-151",
+  "player": "Viktor Serrano LL",
+  "from": "Manchester United",
+  "to": "Liverpool",
+  "feeM": 20.8,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "summer",
+  "clubs": [
+   "Manchester United",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-152",
+  "player": "Sami Petrović LLL",
+  "from": "Real Costa",
+  "to": "Alba Norte",
+  "feeM": 18.6,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Real Costa",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-153",
+  "player": "Hugo Ivanov L",
+  "from": "Manchester City",
+  "to": "Manchester United",
+  "feeM": 9.8,
+  "currency": "GBP",
+  "year": 2021,
+  "window": "winter",
+  "clubs": [
+   "Manchester City",
+   "Manchester United"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-154",
+  "player": "Bruno Novak LL",
+  "from": "Kingsmere",
+  "to": "Liverpool",
+  "feeM": 8.1,
+  "currency": "GBP",
+  "year": 2020,
+  "window": "winter",
+  "clubs": [
+   "Kingsmere",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-155",
+  "player": "Nico Duarte LLL",
+  "from": "Sankt Varel",
+  "to": "Harbour City",
+  "feeM": 9.1,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "winter",
+  "clubs": [
+   "Sankt Varel",
+   "Harbour City"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-156",
+  "player": "Idris Whitlock L",
+  "from": "Harbour City",
+  "to": "Alba Norte",
+  "feeM": 87.7,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "winter",
+  "clubs": [
+   "Harbour City",
+   "Alba Norte"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-157",
+  "player": "Felix Haaland-Ruiz LL",
+  "from": "Manchester City",
+  "to": "Liverpool",
+  "feeM": 91.7,
+  "currency": "GBP",
+  "year": 2022,
+  "window": "summer",
+  "clubs": [
+   "Manchester City",
+   "Liverpool"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-158",
+  "player": "Marko Keane LLL",
+  "from": "Port Albion",
+  "to": "Sankt Varel",
+  "feeM": 20.7,
+  "currency": "GBP",
+  "year": 2024,
+  "window": "summer",
+  "clubs": [
+   "Port Albion",
+   "Sankt Varel"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ },
+ {
+  "id": "sample-159",
+  "player": "Yann Lindqvist L",
+  "from": "Sankt Varel",
+  "to": "Port Albion",
+  "feeM": 42,
+  "currency": "GBP",
+  "year": 2026,
+  "window": "summer",
+  "clubs": [
+   "Sankt Varel",
+   "Port Albion"
+  ],
+  "sourceUrl": "about:blank#sample",
+  "verifiedOn": "2026-12-30"
+ }
+]
