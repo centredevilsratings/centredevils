@@ -10,7 +10,7 @@ log = logging.getLogger(__name__)
 
 
 def blocklist(cfg):
-    lines = config.path(cfg["qa"]["blocklist"]).read_text().splitlines()
+    lines = config.path(cfg["qa"]["blocklist"]).read_text(encoding="utf-8").splitlines()
     return [t.strip() for t in lines if t.strip() and not t.startswith("#")]
 
 

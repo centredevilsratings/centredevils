@@ -61,5 +61,5 @@ def report(cfg, db, now):
     year, week, _ = now.isocalendar()
     file = config.path(cfg["learn"]["report_dir"]) / f"{year}-W{week:02d}.md"
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text("\n".join(out) + "\n")
+    file.write_text("\n".join(out) + "\n", encoding="utf-8")
     return file

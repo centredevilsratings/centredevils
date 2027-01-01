@@ -12,8 +12,8 @@ def path(rel):
 
 
 def load(file=None):
-    cfg = yaml.safe_load(Path(file or path("config.yaml")).read_text())
-    sources = yaml.safe_load(path("config/sources.yaml").read_text())
+    cfg = yaml.safe_load(Path(file or path("config.yaml")).read_text(encoding="utf-8"))
+    sources = yaml.safe_load(path("config/sources.yaml").read_text(encoding="utf-8"))
     cfg["sources"] = {page: [a.lstrip("@") for a in accounts] for page, accounts in sources.items()}
     cfg["tz"] = ZoneInfo(cfg["timezone"])
     return cfg
