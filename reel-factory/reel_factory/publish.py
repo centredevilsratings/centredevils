@@ -57,6 +57,19 @@ def publish_one(db, g, user_id, reel, s3, now, sleep):
     log.info("published reel %s to %s as media %s", reel["id"], reel["page"], media_id)
 
 
+def one_now(cfg, db, graph_for, page, s3=None, dry_run=False, sleep=time.sleep):
+    """Publish a page's next approved reel right away. Same KILL and live-quota checks, no waiting for the window."""
+    reel = db.execute("SELECT * FROM reels WHERE page=? AND status='approved' ORDER BY id LIMIT 1", (page,)).fetchone()
+    g, user_id = graph_for(page)
+    used, total = graph.quota(g, user_id)
+    stop = ("KILL file present" if config.killed() else "no approved reel" if not reel
+            else f"quota reached ({used}/{total})" if used >= total else "dry run" if dry_run else None)
+    if stop:
+        log.warning("%s: nothing published (%s)", page, stop)
+        return
+    publish_one(db, g, user_id, reel, s3 or r2(), lambda: datetime.now(cfg["tz"]), sleep)
+
+
 def cleanup(cfg, s3, now):
     """Delete R2 objects and local renders older than the retention period."""
     cutoff = now - timedelta(days=cfg["publish"]["r2_retention_days"])

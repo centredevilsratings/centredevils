@@ -63,7 +63,8 @@ def make(cfg, llm, page, trend, url, exemplars, terms):
             "sources": json.dumps(s.sources), "render": str(out)}
 
 
-def run(cfg, db, graph_for, llm, now):
+def run(cfg, db, graph_for, llm, now, limit=None):
+    """Make reels up to each page's daily_target; with `limit`, that many more regardless of today's count."""
     terms = qa.blocklist(cfg)
     midnight = store.iso(now.replace(hour=0, minute=0, second=0, microsecond=0))
     for page, p in cfg["pages"].items():
@@ -80,7 +81,8 @@ def run(cfg, db, graph_for, llm, now):
             return db.execute("SELECT COUNT(*) FROM reels WHERE page=? AND created_at>=? AND status!='rejected'",
                               (page, midnight)).fetchone()[0]
 
-        while todo and (room := p["daily_target"] - made()) > 0:
+        target = made() + limit if limit else p["daily_target"]
+        while todo and (room := target - made()) > 0:
             batch, todo = todo[:room], todo[room:]
             jobs = []
             for t in batch:

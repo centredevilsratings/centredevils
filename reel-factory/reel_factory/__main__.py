@@ -8,7 +8,17 @@ from . import config, db, intake, learn, produce, publish, qa
 from .graph import Graph
 from .llm import LLM
 
-STAGES = ["intake", "produce", "qa", "publish", "learn", "report", "approve", "all"]
+STAGES = ["intake", "produce", "qa", "publish", "learn", "report", "approve", "now", "all"]
+
+
+def post_now(cfg, conn, graph_for, llm, page, now, **publish_args):
+    """Make one reel for one page if none is waiting, then publish it immediately."""
+    one = {**cfg, "sources": {page: cfg["sources"][page]}, "pages": {page: cfg["pages"][page]}}
+    if not conn.execute("SELECT 1 FROM reels WHERE page=? AND status='approved'", (page,)).fetchone():
+        intake.run(one, conn, graph_for, llm(), now)
+        produce.run(one, conn, graph_for, llm(), now, limit=1)
+        qa.run(one, conn)
+    publish.one_now(cfg, conn, graph_for, page, **publish_args)
 
 
 def main(argv=None):
@@ -16,7 +26,7 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="run every stage for real except the R2 upload and the publish")
     ap.add_argument("--config", help="path to config.yaml")
     ap.add_argument("stage", choices=STAGES)
-    ap.add_argument("reel_id", nargs="?", type=int, help="for approve: the reel to approve")
+    ap.add_argument("target", nargs="?", help="approve: the reel id; now: the page key, e.g. actorsmessup")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -38,7 +48,8 @@ def main(argv=None):
         "publish": lambda: publish.run(cfg, conn, graph_for, dry_run=args.dry_run),
         "learn": lambda: learn.pull(cfg, conn, graph_for, now),
         "report": lambda: print(learn.report(cfg, conn, now)),
-        "approve": lambda: conn.execute("UPDATE reels SET status='approved' WHERE id=? AND status='qa_passed'", (args.reel_id,)),
+        "approve": lambda: conn.execute("UPDATE reels SET status='approved' WHERE id=? AND status='qa_passed'", (args.target,)),
+        "now": lambda: post_now(cfg, conn, graph_for, lambda: LLM(cfg), args.target, now, dry_run=args.dry_run),
     }
     for stage in (["intake", "produce", "qa", "publish"] if args.stage == "all" else [args.stage]):
         run[stage]()

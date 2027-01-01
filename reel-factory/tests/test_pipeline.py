@@ -5,7 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
-from reel_factory import intake, learn, produce, publish, qa
+from reel_factory import config, intake, learn, produce, publish, qa
+from reel_factory.__main__ import post_now
 from reel_factory.graph import GraphError
 from reel_factory.llm import Label, LLMError
 
@@ -121,3 +122,43 @@ def test_top_tenth_of_our_reels_steers_what_gets_made_first(cfg, conn, clip, mon
     reels = run_pipeline(cfg, conn, clip, monkeypatch, g, Labels())
     made = [r["src"] for r in reels if r["created_at"] > "2027"]
     assert made == ["m2"]  # the winning format beats the higher-scoring trend for the one slot
+
+
+class PublishingGraph(FakeGraph):
+    used, total = 0, 100
+
+    def call(self, method, path, **params):
+        if path.endswith("content_publishing_limit"):
+            self.calls.append((method, path, params))
+            return {"data": [{"quota_usage": self.used, "config": {"quota_total": self.total}}]}
+        if method == "POST" or "status_code" in params.get("fields", ""):
+            self.calls.append((method, path, params))
+            return {"id": "live-media-1", "status_code": "FINISHED"}
+        return super().call(method, path, **params)
+
+
+def post_one(cfg, conn, clip, monkeypatch, g, **kw):
+    cfg["render"].update(min_seconds=2, max_seconds=3)
+    monkeypatch.setattr(produce, "download", lambda url, dest: shutil.copy(clip, dest))
+    uploads = SimpleNamespace(upload_file=lambda *a, **k: uploads.keys.append(a[2]), keys=[])
+    post_now(cfg, conn, lambda page: (g, "ig-user"), FakeLLM, "actorsmessup", datetime(2027, 1, 1, 12, 0, tzinfo=cfg["tz"]),
+             s3=uploads, sleep=lambda s: None, **kw)
+    return [tuple(r) for r in conn.execute("SELECT status, media_id FROM reels")], uploads.keys
+
+
+def test_now_makes_one_reel_and_publishes_it_immediately(cfg, conn, clip, monkeypatch):
+    g = PublishingGraph([media(1, view_count=900_000), media(2, view_count=800_000)], clip_ids=("m1", "m2"))
+    assert post_one(cfg, conn, clip, monkeypatch, g) == ([("published", "live-media-1")], ["actorsmessup/1.mp4"])
+    paths = [path for _, path, _ in g.calls]
+    assert paths.index("ig-user/content_publishing_limit") < paths.index("ig-user/media") < paths.index("ig-user/media_publish")
+
+
+def test_now_respects_quota_kill_and_dry_run(cfg, conn, clip, monkeypatch):
+    g = PublishingGraph([media(1, view_count=900_000)])
+    g.used = 100
+    assert post_one(cfg, conn, clip, monkeypatch, g) == ([("approved", None)], [])  # made, but the quota is spent
+    g.used = 0
+    assert post_one(cfg, conn, clip, monkeypatch, g, dry_run=True) == ([("approved", None)], [])
+    (config.ROOT / "KILL").touch()
+    assert post_one(cfg, conn, clip, monkeypatch, g) == ([("approved", None)], [])
+    assert not [c for c in g.calls if c[0] == "POST"]

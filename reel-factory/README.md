@@ -75,6 +75,15 @@ python -m reel_factory --dry-run all
 publishing, logs the live quota and the time each approved reel would go out. Single stages work the
 same way: `python -m reel_factory intake`, `produce`, `qa`, `publish`, `learn`, `report`.
 
+To post a single reel straight away, outside the nightly window:
+
+```bash
+python -m reel_factory now actorsmessup
+```
+
+It makes one reel for that page if none is waiting and publishes it at once, with the same KILL and quota
+checks. Add `--dry-run` to stop just before the upload.
+
 ## Controls
 
 - **Quota guard.** Before every publish the job reads `content_publishing_limit` and stops a page at the
