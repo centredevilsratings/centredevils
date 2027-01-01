@@ -11,12 +11,16 @@ from .llm import LLM
 STAGES = ["intake", "produce", "qa", "publish", "learn", "report", "approve", "now", "all"]
 
 
-def post_now(cfg, conn, graph_for, llm, page, now, **publish_args):
-    """Make one reel for one page if none is waiting, then publish it immediately."""
+def post_now(cfg, conn, graph_for, llm, page, now, clip=None, about=None, **publish_args):
+    """Make one reel for one page if none is waiting, then publish it immediately.
+    With `clip`, the reel is made from that file of the operator's instead of a source page's clip."""
     one = {**cfg, "sources": {page: cfg["sources"][page]}, "pages": {page: cfg["pages"][page]}}
     if not conn.execute("SELECT 1 FROM reels WHERE page=? AND status='approved'", (page,)).fetchone():
-        intake.run(one, conn, graph_for, llm(), now)
-        produce.run(one, conn, graph_for, llm(), now, limit=1)
+        if clip:
+            produce.from_file(one, conn, llm(), page, clip, about, now)
+        else:
+            intake.run(one, conn, graph_for, llm(), now)
+            produce.run(one, conn, graph_for, llm(), now, limit=1)
         qa.run(one, conn)
     publish.one_now(cfg, conn, graph_for, page, **publish_args)
 
@@ -27,7 +31,13 @@ def main(argv=None):
     ap.add_argument("--config", help="path to config.yaml")
     ap.add_argument("stage", choices=STAGES)
     ap.add_argument("target", nargs="?", help="approve: the reel id; now: the page key, e.g. actorsmessup")
+    ap.add_argument("--clip", help="now: make the reel from this video file of yours instead of a source page's clip")
+    ap.add_argument("--about", help="with --clip: one line on what the clip shows; it becomes the research topic")
     args = ap.parse_args(argv)
+    if bool(args.clip) != bool(args.about) or (args.clip and args.stage != "now"):
+        ap.error("--clip and --about go together, with the now stage")
+    if args.clip and not os.path.isfile(args.clip):
+        ap.error(f"no such file: {args.clip}")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     cfg = config.load(args.config)
@@ -49,7 +59,8 @@ def main(argv=None):
         "learn": lambda: learn.pull(cfg, conn, graph_for, now),
         "report": lambda: print(learn.report(cfg, conn, now)),
         "approve": lambda: conn.execute("UPDATE reels SET status='approved' WHERE id=? AND status='qa_passed'", (args.target,)),
-        "now": lambda: post_now(cfg, conn, graph_for, lambda: LLM(cfg), args.target, now, dry_run=args.dry_run),
+        "now": lambda: post_now(cfg, conn, graph_for, lambda: LLM(cfg), args.target, now, clip=args.clip, about=args.about,
+                                dry_run=args.dry_run),
     }
     for stage in (["intake", "produce", "qa", "publish"] if args.stage == "all" else [args.stage]):
         run[stage]()

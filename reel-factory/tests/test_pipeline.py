@@ -137,13 +137,13 @@ class PublishingGraph(FakeGraph):
         return super().call(method, path, **params)
 
 
-def post_one(cfg, conn, clip, monkeypatch, g, **kw):
+def post_one(cfg, conn, src, monkeypatch, g, **kw):
     cfg["render"].update(min_seconds=2, max_seconds=3)
-    monkeypatch.setattr(produce, "download", lambda url, dest: shutil.copy(clip, dest))
+    monkeypatch.setattr(produce, "download", lambda url, dest: shutil.copy(src, dest))
     uploads = SimpleNamespace(upload_file=lambda *a, **k: uploads.keys.append(a[2]), keys=[])
     post_now(cfg, conn, lambda page: (g, "ig-user"), FakeLLM, "actorsmessup", datetime(2027, 1, 1, 12, 0, tzinfo=cfg["tz"]),
              s3=uploads, sleep=lambda s: None, **kw)
-    return [tuple(r) for r in conn.execute("SELECT status, media_id FROM reels")], uploads.keys
+    return [tuple(r) for r in conn.execute("SELECT status, media_id FROM reels WHERE status != 'rejected'")], uploads.keys
 
 
 def test_now_makes_one_reel_and_publishes_it_immediately(cfg, conn, clip, monkeypatch):
@@ -162,3 +162,20 @@ def test_now_respects_quota_kill_and_dry_run(cfg, conn, clip, monkeypatch):
     (config.ROOT / "KILL").touch()
     assert post_one(cfg, conn, clip, monkeypatch, g) == ([("approved", None)], [])
     assert not [c for c in g.calls if c[0] == "POST"]
+
+
+def test_now_with_a_clip_file_makes_the_reel_from_it_without_touching_source_pages(cfg, conn, clip, monkeypatch, tmp_path):
+    mine = shutil.copy(clip, tmp_path / "mine.mp4")
+    g = PublishingGraph([media(1, view_count=900_000)])
+    monkeypatch.setattr(produce.requests, "get", None)  # any download attempt would blow up
+
+    def post(about, **kw):
+        return post_one(cfg, conn, clip, monkeypatch, g, clip=mine, about=about, **kw)[0]
+
+    assert post("unverifiable rumour") == []  # rejected reels are not listed as waiting...
+    assert conn.execute("SELECT status FROM reels").fetchone()["status"] == "rejected"
+    assert post("an extra forgets his line", dry_run=True) == [("approved", None)]  # ...and a better description retries
+    assert post("an extra forgets his line") == [("published", "live-media-1")]
+    assert post("an extra forgets his line") == [("published", "live-media-1")]  # the same file is not posted twice
+    assert Path(mine).exists() and not any("business_discovery" in c[2].get("fields", "") for c in g.calls)
+    assert [t["permalink"] for t in conn.execute("SELECT permalink FROM trends")] == [Path(mine).resolve().as_uri()]

@@ -1,8 +1,10 @@
 """Script + render: turn each kept trend into a rendered reel, best-performing formats first."""
 import json
 import logging
+import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import anthropic
 import requests
@@ -29,8 +31,9 @@ def download(url, dest):
                 f.write(chunk)
 
 
-def make(cfg, llm, page, trend, url, exemplars, terms):
-    """One trend -> one rendered reel. Returns the reel's fields, or None to try again on a later run."""
+def make(cfg, llm, page, trend, url, exemplars, terms, fetch=None):
+    """One trend -> one rendered reel. Returns the reel's fields, or None to try again on a later run.
+    `fetch(url, dest)` puts the clip at dest; the default downloads it."""
     def rejected(reason):
         return {"status": "rejected", "reason": reason}
 
@@ -42,7 +45,7 @@ def make(cfg, llm, page, trend, url, exemplars, terms):
     clip = out.with_suffix(".src")
     out.parent.mkdir(parents=True, exist_ok=True)
     try:
-        download(url, clip)
+        (fetch or download)(url, clip)
         # shortcut: one frame at 1s decides text and crop, sample several if sources animate their headline in
         text, crop = llm.look(render.grab_frame(clip))
         s = llm.script(trend, cfg["pages"][page], text, exemplars)
@@ -61,6 +64,37 @@ def make(cfg, llm, page, trend, url, exemplars, terms):
     caption = "\n\n".join(filter(None, [s.caption.strip(), cfg["sponsor"].get("caption_tag")]))
     return {"status": "rendered", "hook": s.hook, "caption": caption,
             "sources": json.dumps(s.sources), "render": str(out)}
+
+
+def record(db, page, trend, fields, now):
+    store.insert(db, "reels", page=page, trend_id=trend["id"], topic=trend["topic"], hook_pattern=trend["hook_pattern"],
+                 format=trend["format"], created_at=store.iso(now), **fields)
+    log.info("trend %s (%s): %s", trend["id"], page, fields.get("reason") or "rendered")
+
+
+def from_file(cfg, db, llm, page, file, about, now):
+    """One reel from a clip file the operator supplies and describes, in place of a source page's clip.
+    The file itself is only read: the render works on a copy."""
+    uri = Path(file).resolve().as_uri()
+    old = db.execute("SELECT t.id, r.status FROM trends t LEFT JOIN reels r ON r.trend_id = t.id "
+                     "WHERE t.page=? AND t.permalink=?", (page, uri)).fetchone()
+    if old and old["status"] not in (None, "rejected"):
+        return log.warning("%s: a reel from %s already exists (%s)", page, file, old["status"])
+    if old:  # a rejected try is replaced, so a better description can be given
+        db.execute("DELETE FROM reels WHERE trend_id=?", (old["id"],))
+        db.execute("DELETE FROM trends WHERE id=?", (old["id"],))
+    label = llm.classify([about])[0]
+    if not label:
+        raise ValueError("could not work out a topic from the description")
+    store.insert(db, "trends", page=page, account="", media_id="", permalink=uri, caption=about, score=0,
+                 length=len(about.split()), topic=label.topic, hook_pattern=label.hook_pattern, format=label.format,
+                 seen_at=store.iso(now))
+    trend = db.execute("SELECT * FROM trends WHERE page=? AND permalink=?", (page, uri)).fetchone()
+    fields = make(cfg, llm, page, trend, str(file), [], qa.blocklist(cfg), fetch=shutil.copy)
+    if fields:
+        record(db, page, trend, fields, now)
+    else:  # outage: leave no reel-less trend behind for the nightly run to look up on Instagram
+        db.execute("DELETE FROM trends WHERE id=?", (trend["id"],))
 
 
 def run(cfg, db, graph_for, llm, now, limit=None):
@@ -98,6 +132,4 @@ def run(cfg, db, graph_for, llm, now, limit=None):
                 results = pool.map(lambda job: make(cfg, llm, page, *job, [w["hook"] for w in winners], terms), jobs)
                 for (t, _), fields in zip(jobs, results):
                     if fields:
-                        store.insert(db, "reels", page=page, trend_id=t["id"], topic=t["topic"], hook_pattern=t["hook_pattern"],
-                                     format=t["format"], created_at=store.iso(now), **fields)
-                        log.info("trend %s (%s): %s", t["id"], page, fields.get("reason") or "rendered")
+                        record(db, page, t, fields, now)

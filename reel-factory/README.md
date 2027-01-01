@@ -84,6 +84,16 @@ python -m reel_factory now actorsmessup
 It makes one reel for that page if none is waiting and publishes it at once, with the same KILL and quota
 checks. Add `--dry-run` to stop just before the upload.
 
+To make that reel from a clip file of your own instead of a source page's clip:
+
+```bash
+python -m reel_factory --dry-run now actorsmessup --clip /path/to/clip.mp4 --about "An extra forgets his only line"
+```
+
+`--about` is one line on what the clip shows; it becomes the research topic. The clip's own on-screen text is
+still kept as the hook. The file is only read, and nothing is fetched from Instagram. Look at the render under
+`data/renders/`, then run the same command without `--dry-run` to post it.
+
 ## Controls
 
 - **Quota guard.** Before every publish the job reads `content_publishing_limit` and stops a page at the
