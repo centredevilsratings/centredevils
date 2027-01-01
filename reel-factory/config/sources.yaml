@@ -1,0 +1,17 @@
+# Reference accounts per page. Intake reads their recent reels (metadata only);
+# a reel above the views threshold becomes a topic, and its clip becomes the visual.
+# The split between the two pages is a first guess - move accounts as you see fit.
+actorsmessup:
+  - key_and_peele_moments
+  - memezar
+  - spifftv
+  - girlrewind
+  - fboy
+  - cheatercaughtlive
+  - relationships.usa
+acrossthenews:
+  - terrifyinghistory
+  - blowingfact
+  - historyinmemes
+  - histosonic
+  - femme_infopreneurs

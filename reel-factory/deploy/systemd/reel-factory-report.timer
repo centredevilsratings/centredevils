@@ -1,0 +1,10 @@
+[Unit]
+Description=reel-factory: weekly report, Monday 14:30 IST
+
+[Timer]
+OnCalendar=Mon *-*-* 14:30:00 Asia/Kolkata
+Persistent=true
+Unit=reel-factory@report.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,56 @@
+timezone: Asia/Kolkata
+graph_api_version: v24.0
+db: data/reel_factory.db
+
+pages:                      # key -> env vars IG_USER_ID_<KEY> / IG_ACCESS_TOKEN_<KEY>
+  actorsmessup:
+    name: Actors Mess Up
+    handle: "@actorsmessup"
+    daily_target: 100
+    # avatar: config/avatar-actorsmessup.png   # optional; falls back to an initial in a circle
+  acrossthenews:
+    name: Across The News
+    handle: "@acrossthenews"
+    daily_target: 100
+
+intake:
+  media_per_account: 50     # recent posts read per reference account
+  min_views: 400000
+  min_likes_comments: 20000 # bar used only when the API returns no view_count
+
+llm:
+  model: claude-opus-5-6
+  effort: medium
+  min_sources: 2            # distinct sites that must back every script
+
+render:
+  dir: data/renders
+  min_seconds: 8
+  max_seconds: 50
+  workers: 4                # reels scripted + rendered in parallel
+  font: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+  font_bold: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+
+sponsor:
+  image: config/sponsor.png
+  width: 360                # px; height follows the image's aspect ratio
+  top: 40                   # px from the top edge; always centred horizontally
+  caption_tag: "#ad"        # appended to every caption as the paid-partnership disclosure
+
+qa:
+  auto_approve: true
+  blocklist: config/blocklist.txt
+
+publish:
+  window: ["21:00", "02:00"]
+  r2_retention_days: 7
+
+learn:
+  top_fraction: 0.10
+  lookback_days: 14         # how long a published reel keeps getting its metrics refreshed
+  metrics:                  # our column -> Graph insights metric
+    views: views
+    reach: reach
+    watch_time: ig_reels_avg_watch_time
+    shares: shares
+  report_dir: reports
