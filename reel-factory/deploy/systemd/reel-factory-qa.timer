@@ -1,0 +1,10 @@
+[Unit]
+Description=reel-factory: QA gate, 20:30 IST
+
+[Timer]
+OnCalendar=*-*-* 20:30:00 Asia/Kolkata
+Persistent=true
+Unit=reel-factory@qa.service
+
+[Install]
+WantedBy=timers.target

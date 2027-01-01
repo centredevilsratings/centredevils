@@ -1,0 +1,10 @@
+[Unit]
+Description=reel-factory: script + render, 17:00 IST
+
+[Timer]
+OnCalendar=*-*-* 17:00:00 Asia/Kolkata
+Persistent=true
+Unit=reel-factory@produce.service
+
+[Install]
+WantedBy=timers.target

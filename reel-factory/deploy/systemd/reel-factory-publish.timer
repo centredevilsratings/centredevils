@@ -1,0 +1,10 @@
+[Unit]
+Description=reel-factory: publish window, 21:00-02:00 IST
+
+[Timer]
+OnCalendar=*-*-* 21,22,23,00,01:00/10:00 Asia/Kolkata
+Persistent=false
+Unit=reel-factory@publish.service
+
+[Install]
+WantedBy=timers.target

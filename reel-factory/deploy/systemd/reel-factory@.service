@@ -1,0 +1,11 @@
+[Unit]
+Description=reel-factory %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=reel
+WorkingDirectory=/opt/reel-factory
+EnvironmentFile=/opt/reel-factory/.env
+ExecStart=/opt/reel-factory/.venv/bin/python -m reel_factory %i

@@ -1,0 +1,10 @@
+[Unit]
+Description=reel-factory: pull metrics, 14:00 IST
+
+[Timer]
+OnCalendar=*-*-* 14:00:00 Asia/Kolkata
+Persistent=true
+Unit=reel-factory@learn.service
+
+[Install]
+WantedBy=timers.target

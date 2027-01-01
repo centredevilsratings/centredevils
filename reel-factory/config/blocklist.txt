@@ -1,0 +1,11 @@
+# One term or phrase per line, case-insensitive, whole words.
+# A reel whose topic, hook or caption contains any of these is rejected.
+suicide
+self-harm
+rape
+sexual assault
+child abuse
+school shooting
+mass shooting
+terror attack
+beheading

@@ -1,0 +1,10 @@
+[Unit]
+Description=reel-factory: trend intake, 15:00 IST
+
+[Timer]
+OnCalendar=*-*-* 15:00:00 Asia/Kolkata
+Persistent=true
+Unit=reel-factory@intake.service
+
+[Install]
+WantedBy=timers.target

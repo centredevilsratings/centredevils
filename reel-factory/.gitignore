@@ -1,0 +1,6 @@
+.env
+KILL
+data/
+reports/
+__pycache__/
+.pytest_cache/
